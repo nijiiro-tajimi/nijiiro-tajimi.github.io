@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Outfit:wght@500;600;700&amp;family=Yuji+Syuku&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=20261125d">
+<link rel="stylesheet" href="calendar.css?v=20261201">
 </head>
 <body>
 <div class="site">
@@ -47,6 +48,7 @@
       <a href="#year">1年の流れ</a>
       <a href="#faq">よくある質問</a>
       <a href="otona.html">大人のお稽古</a>
+      <a href="#calendar">お稽古日カレンダー</a>
       <a href="#contact">無料体験・お問い合わせ</a>
       <a href="#access">アクセス</a>
       <a class="btn btn-y" href="#contact" style="margin-top: 20px; border: 0; padding: 0 30px">無料体験レッスンを申し込む</a>
@@ -227,7 +229,7 @@
         <h3>幼児・小学・中学部<br><span style="font-size: 18px; color: #7A6352">毛筆・硬筆のお稽古（月3〜4回）</span></h3>
         <p>毛筆と硬筆の両方を、学年に合わせたお手本でしっかり学びます。きれいな字とあわせて、落ち着いて書く時間や、あいさつも大切にしています。毎月の検定で昇級をめざします。</p>
         <dl class="spec">
-          <dt>お稽古日</dt><dd>火・水・木</dd>
+          <dt>お稽古日</dt><dd>火・水・木<a class="kc-link" href="#calendar">カレンダーを見る</a></dd>
           <dt>時間</dt><dd>火・木　16時〜／17時〜<br>水　18時30分〜</dd>
           <dt>定員</dt><dd>1クラス最大8名</dd>
         </dl>
@@ -250,6 +252,33 @@
         </div>
       </div>
     </article>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section class="kcal" id="calendar" aria-labelledby="kc-h">
+  <div class="wrap">
+    <div class="kc-top rv">
+      <div>
+        <span class="en">Calendar</span>
+        <h2 class="h2" id="kc-h">お稽古日カレンダー</h2>
+        <p class="lead">色のついた日がお稽古の日です。「月○回」は、1人の生徒さんがその月に通う回数です。</p>
+      </div>
+      <div class="kc-nav">
+        <button class="kc-arw" id="kcPrev" type="button" aria-label="前の月"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="kc-home" id="kcHome" type="button">今月にもどる</button>
+        <button class="kc-arw" id="kcNext" type="button" aria-label="次の月"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="kc-months" id="kcMonths" aria-live="polite"></div>
+    <div class="kc-dots" id="kcDots" aria-hidden="true"></div>
+    <div class="kc-legend">
+      <span><i style="background:#E23C80"></i>火曜<small>16時〜／17時〜</small></span>
+      <span><i style="background:#F0A800"></i>水曜<small>18時30分〜</small></span>
+      <span><i style="background:#19B5B0"></i>木曜<small>16時〜／17時〜</small></span>
+      <span><i class="t"></i>今日</span>
+    </div>
+    <p class="kc-note">祝日や行事でお休みの日は色がついていません。日程が変わるときは事前にお知らせします。</p>
   </div>
 </section>
 
@@ -410,7 +439,7 @@
       </div>
       <nav aria-label="フッターメニュー">
         <a href="#about">教室について</a><a href="#course">コース</a><a href="#year">1年の流れ</a>
-        <a href="#teacher">講師紹介</a><a href="#faq">よくある質問</a>
+        <a href="#calendar">お稽古日カレンダー</a><a href="#teacher">講師紹介</a><a href="#faq">よくある質問</a>
         <a href="otona.html">大人のお稽古</a><a href="#sns">Instagram／YouTube</a><a href="#contact">お問い合わせ</a><a href="#access">アクセス</a>
       </nav>
     </div>
@@ -419,6 +448,7 @@
 </footer>
 
 </div>
+<script src="calendar.js?v=20261201"></script>
 <script>
 const b=document.getElementById('burger'),d=document.getElementById('drawer');
 b.addEventListener('click',()=>{const o=d.hidden;d.hidden=!o;b.setAttribute('aria-expanded',o);});

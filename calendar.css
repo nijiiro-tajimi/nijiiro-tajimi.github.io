@@ -1,0 +1,45 @@
+.kcal{background:#F1EADD;border-radius:64px;padding:130px 0;margin:0 clamp(0px,1vw,16px);scroll-margin-top:80px}
+.kc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.kc-top .lead{margin-top:20px}
+.kc-nav{display:flex;align-items:center;gap:12px}
+.kc-arw{width:56px;height:56px;border-radius:50%;border:2px solid #3B2517;background:#fff;color:#3B2517;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s}
+.kc-arw:hover:not(:disabled){background:#3B2517;color:#fff}
+.kc-arw:focus-visible,.kc-home:focus-visible{outline:3px solid #19B5B0;outline-offset:3px}
+.kc-arw:disabled{opacity:.3;cursor:default}
+.kc-home{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid #3B2517;background:transparent;font:700 14px/1 "Zen Kaku Gothic New",sans-serif;color:#3B2517;cursor:pointer;letter-spacing:.06em}
+.kc-home:hover{background:#fff}
+.kc-months{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);gap:22px;align-items:center}
+.kc-mon{background:#fff;border-radius:28px;padding:22px 20px 20px;box-shadow:0 22px 44px -32px rgba(59,37,23,.6)}
+.kc-mon.side{opacity:.72}
+.kc-mon.main{border:3px solid #3B2517;padding:28px 26px 26px;box-shadow:0 30px 60px -34px rgba(59,37,23,.7)}
+.kc-mh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+.kc-mh b{font-family:"Outfit";font-size:34px;line-height:1;font-weight:700}
+.kc-mh b small{font-family:"Zen Kaku Gothic New";font-size:16px;margin-left:2px}
+.main .kc-mh b{font-size:44px}
+.kc-mh span{font-family:"Outfit";font-size:13px;color:#7A6352;font-weight:600;letter-spacing:.1em}
+.kc-mh em{font-style:normal;font-size:13px;font-weight:700;color:#fff;background:#3B2517;border-radius:999px;padding:2px 12px}
+.kc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 2px;text-align:center}
+.kc-wd{font-size:12px;font-weight:700;color:#7A6352;padding-bottom:6px}
+.kc-wd.sa{color:#3D86D6}.kc-wd.su{color:#D9266E}
+.kc-d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-family:"Outfit";font-weight:600;font-size:15px;border-radius:50%;line-height:1}
+.main .kc-d{font-size:17px}
+.kc-d.sa{color:#3D86D6}.kc-d.su{color:#D9266E}
+.kc-d.k{color:#fff;font-weight:700}
+.kc-d.k2{background:#E23C80}.kc-d.k3{background:#F0A800;color:#3B2517}.kc-d.k4{background:#19B5B0}
+.kc-d.today{box-shadow:0 0 0 3px #FAF6EE,0 0 0 5px #3B2517}
+.kc-d.past.k{opacity:.45}
+.kc-cnt{margin-top:12px;padding-top:10px;border-top:2px dashed #E4D9C6;font-size:13px;font-weight:700;text-align:right}
+.kc-cnt b{font-family:"Outfit";font-size:20px;color:#D9266E;margin:0 2px}
+.kc-pw{display:inline-flex;align-items:center;gap:4px;margin-left:10px}.kc-pw i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.kc-legend{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:15px;font-weight:700}
+.kc-legend span{display:inline-flex;align-items:center;gap:10px}
+.kc-legend i{width:22px;height:22px;border-radius:50%;display:inline-block}
+.kc-legend i.t{box-shadow:inset 0 0 0 2px #3B2517;background:#fff}
+.kc-legend small{font-weight:500;color:#5A4334;font-size:14px}
+.kc-note{margin:18px 0 0;font-size:13px;color:#6E5847;line-height:1.8}
+.kc-dots{display:none;justify-content:center;gap:8px;margin-top:18px}
+.kc-dots i{width:10px;height:10px;border-radius:50%;background:#D8CCB6;display:block}
+.kc-dots i.on{background:#3B2517;width:26px;border-radius:6px}
+.spec .kc-link{display:inline-block;margin-left:10px;font-size:13px;font-weight:700}
+@container site (max-width: 900px){.kc-months{grid-template-columns:minmax(0,1fr)}.kc-mon.side{display:none}.kc-mon.main{max-width:460px;width:100%;margin:0 auto}.kc-dots{display:flex}}
+@container site (max-width: 760px){.kcal{border-radius:36px;padding:88px 0;margin:0 6px}.kc-months{margin-top:28px}.kc-mon.main{padding:20px 14px 18px;border-radius:24px}.main .kc-mon .kc-mh b,.kc-mon.main .kc-mh b{font-size:36px}.kc-mon.main .kc-d{font-size:15px}.kc-legend{gap:10px 20px;font-size:14px}.kc-arw{width:48px;height:48px}}
