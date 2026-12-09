@@ -18,7 +18,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Outfit:wght@500;600;700&amp;family=Yuji+Syuku&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261125d">
+<link rel="stylesheet" href="site.css?v=20261209">
 <link rel="stylesheet" href="calendar.css?v=20261201">
 </head>
 <body>
@@ -95,7 +95,13 @@
   <div class="bigkanji" aria-hidden="true">虹</div>
   <div class="wrap about-grid">
     <div class="about-vis rv">
-      <div class="ph about-ph"><img src="img/classroom.jpg" alt="にじいろ教室でお稽古をする子どもたち" loading="lazy" style="object-position:center 60%"></div>
+      <div class="ph about-ph slides">
+        <img src="img/about-1.jpg" alt="鉛筆で漢字を練習する子ども" loading="lazy" style="object-position:center 25%">
+        <img src="img/about-2.jpg" alt="手を添えてていねいに硬筆を書く子ども" loading="lazy" style="object-position:center 25%">
+        <img src="img/about-3.jpg" alt="大きな筆で書き初めを書く子ども" loading="lazy">
+        <img src="img/about-4.jpg" alt="長い半紙に毛筆で字を書く子ども" loading="lazy">
+        <img src="img/classroom.jpg" alt="にじいろ教室でお稽古をする子どもたち" loading="lazy" style="object-position:center 60%">
+      </div>
       <div class="about-block"></div>
       <div class="about-logo"><img src="logo.jpg" alt="にじいろ教室 ロゴ"></div>
     </div>
@@ -452,6 +458,13 @@
 const b=document.getElementById('burger'),d=document.getElementById('drawer');
 b.addEventListener('click',()=>{const o=d.hidden;d.hidden=!o;b.setAttribute('aria-expanded',o);});
 d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.hidden=true;b.setAttribute('aria-expanded',false);}));
+// 「虹になる」の写真を4秒ごとに切り替え（動きを減らす設定の人には1枚目だけ表示）
+document.querySelectorAll('.about-ph.slides').forEach(box=>{
+  const imgs=box.querySelectorAll('img');if(imgs.length<2)return;
+  imgs[0].classList.add('on');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let i=0;setInterval(()=>{imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');},4000);
+});
 </script>
 </body>
 </html>

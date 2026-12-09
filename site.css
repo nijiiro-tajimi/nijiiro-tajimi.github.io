@@ -316,3 +316,6 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .cfeat.noimg{grid-template-columns:1fr}
 .enp-banner{background:#F4F3EE;display:flex;justify-content:center}.enp-banner img{width:100%;max-width:720px;height:auto;display:block}
 .plist .pcard{box-shadow:0 24px 44px -24px rgba(59,37,23,.7)}
+/* 「虹になる」写真の切り替え（4秒ごと・ふわっと） */
+.about-ph.slides img{opacity:0;transition:opacity 1.2s ease}
+.about-ph.slides img.on{opacity:1}
