@@ -458,11 +458,10 @@
 const b=document.getElementById('burger'),d=document.getElementById('drawer');
 b.addEventListener('click',()=>{const o=d.hidden;d.hidden=!o;b.setAttribute('aria-expanded',o);});
 d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.hidden=true;b.setAttribute('aria-expanded',false);}));
-// 「虹になる」の写真を4秒ごとに切り替え（動きを減らす設定の人には1枚目だけ表示）
+// 「虹になる」の写真を4秒ごとに切り替え（ふわっと重なるだけで画面は動かないので、動きを減らす設定の人にも切り替える）
 document.querySelectorAll('.about-ph.slides').forEach(box=>{
   const imgs=box.querySelectorAll('img');if(imgs.length<2)return;
   imgs[0].classList.add('on');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   let i=0;setInterval(()=>{imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');},4000);
 });
 </script>
