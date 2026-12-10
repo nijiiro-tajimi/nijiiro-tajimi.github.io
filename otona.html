@@ -570,6 +570,12 @@ html.js-rv .rv.is-in{opacity:1;transform:none}
   .adult .a-ev-ph{margin:-24px -20px 18px}
   .adult .a-flow-sub{font-size:14px}
 }
+
+/* メニュー：オンラインへのリンク・スクロール（2026-12-10） */
+.adult .nav a.nav-onl{color:#fff;background:#1F5C66;padding:6px 12px}
+.adult .nav a.nav-onl::after{display:none}
+.adult .drawer a.nav-onl{color:#1F5C66;font-weight:700}
+.drawer:not([hidden]){max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:48px}
 </style>
 </head>
 <body>
@@ -587,6 +593,7 @@ html.js-rv .rv.is-in{opacity:1;transform:none}
       <a href="#reason">大切にしていること</a>
       <a href="#events">講座・イベント</a>
       <a href="#faq">よくある質問</a>
+      <a class="nav-onl" href="online.html">オンライン</a>
     </nav>
     <a class="btn btn-p" href="#contact">お問い合わせ</a>
     <button class="burger" type="button" aria-label="メニューを開く" aria-expanded="false" id="burger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B2517" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></button>
@@ -599,6 +606,7 @@ html.js-rv .rv.is-in{opacity:1;transform:none}
     <a href="#events">講座・イベント</a>
     <a href="#faq">よくある質問</a>
     <a href="#contact">お申し込み</a>
+    <a class="nav-onl" href="online.html">オンラインで習う（ペン字）</a>
     <a href="index.html">教室トップ（幼児・小学・中学部）</a>
     <a class="btn btn-y" href="#contact" style="margin-top: 20px; border: 0; padding: 0 30px">お問い合わせ</a>
   </nav>
