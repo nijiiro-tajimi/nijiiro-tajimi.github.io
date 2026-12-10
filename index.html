@@ -29,6 +29,10 @@
 .nav a.nav-adult{color:#1F5C66}
 /* メニューが長いときにメニューの中でスクロール */
 .drawer:not([hidden]){max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:48px}
+/* PCメニューの文字が折り返さないように。幅が足りない画面では ≡ メニューにする（2026-12-10） */
+.nav a,.hd .brand b,.hd .btn{white-space:nowrap}
+@container site (max-width:1279px){.nav{display:none}.burger{display:flex}.hd .btn-p{display:none}}
+@container site (min-width:1081px) and (max-width:1279px){.drawer:not([hidden]){display:flex}}
 </style>
 </head>
 <body>
