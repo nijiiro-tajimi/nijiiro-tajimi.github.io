@@ -130,7 +130,7 @@ a{color:#C21F62}a:hover{color:#8E1446}
 .teacher{padding:150px 0}
 .tgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:96px;align-items:center}
 .tph{aspect-ratio:3/4;border-radius:200px 200px 40px 40px}
-.tframe{position:relative}
+.tframe{position:relative;width:80%;justify-self:center}
 .tframe::before{content:"";position:absolute;inset:24px -24px -24px 24px;border-radius:200px 200px 40px 40px;border:3px solid #E23C80;z-index:-1}
 .tname{font-size:40px;font-weight:900;margin:14px 0 0;letter-spacing:.1em}
 .tname small{font-size:16px;margin-left:16px;color:#7A6352;letter-spacing:.06em}
@@ -270,7 +270,7 @@ a{color:#C21F62}a:hover{color:#8E1446}
 .ystep p{grid-column:2}
 .ymark{grid-row:span 2}
 .yk{font-size:200px}
-.tframe{margin:0 18px}
+.tframe{margin:0 auto;width:calc(100% - 36px);max-width:300px}
 .tname{font-size:30px}.tname small{display:block;margin:8px 0 0}
 .quote{font-size:18px}
 .pbox{padding:30px 24px;border-radius:24px}
