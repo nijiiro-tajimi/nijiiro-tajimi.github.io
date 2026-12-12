@@ -592,6 +592,77 @@ html.js-rv .rv.is-in{opacity:1;transform:none}
 .adult .nav a.nav-onl::after{display:none}
 .adult .drawer a.nav-onl{color:#1F5C66;font-weight:700}
 .drawer:not([hidden]){max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:48px}
+
+/* ===== 大人のお稽古：習い方を選ぶ（2026-12-10 下書き） ===== */
+.adult{--onl:#1F5C66;--onl-l:#E6F0F1}
+.adult .ch{padding:120px 0 100px;background:var(--gray)}
+.adult .ch-lead{margin:20px 0 0;font-size:15px;line-height:2;color:var(--mute)}
+.adult .ch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
+.adult .ch-card{display:flex;flex-direction:column;background:#fff;text-decoration:none;color:var(--ink);border-top:4px solid var(--sal-d);transition:transform .2s,box-shadow .2s}
+.adult .ch-card:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(59,37,23,.45)}
+.adult .ch-card.on{border-top-color:var(--onl)}
+.adult .ch-ph{aspect-ratio:16/9;overflow:hidden}
+.adult .ch-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.adult .ch-body{padding:30px 32px 32px;display:flex;flex-direction:column;flex:1}
+.adult .ch-tag{align-self:flex-start;font-size:12px;letter-spacing:.2em;padding:4px 12px;color:#fff;background:var(--sal-d)}
+.adult .ch-card.on .ch-tag{background:var(--onl)}
+.adult .ch-card h3{font-family:"Shippori Mincho",serif;font-weight:500;font-size:28px;letter-spacing:.12em;margin:4px 0 6px}
+.adult .ch-crs{list-style:none;padding:0;margin:4px 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+.adult .ch-crs li{font-size:12.5px;letter-spacing:.1em;padding:3px 10px;border:1px solid var(--sal-d);color:var(--sal-d);line-height:1.6}
+.adult .ch-card.on .ch-crs li{border-color:var(--onl);color:var(--onl)}
+.adult .ch-sub{margin:0;font-size:14px;color:var(--mute);letter-spacing:.06em}
+.adult .ch-pts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.adult .ch-pts li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.75}
+.adult .ch-pts li::before{content:"";position:absolute;left:0;top:.85em;width:10px;height:1px;background:var(--sal-d)}
+.adult .ch-card.on .ch-pts li::before{background:var(--onl)}
+.adult .ch-fee{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:"Shippori Mincho",serif;font-size:20px}
+.adult .ch-fee small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;color:var(--mute);margin-left:8px}
+.adult .ch-go{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;background:var(--sal-d);color:#fff;font-size:15px;letter-spacing:.14em}
+.adult .ch-card.on .ch-go{background:var(--onl)}
+.adult .cmp{padding:100px 0 120px;background:#fff}
+.adult .cmp-wrap{margin-top:40px;overflow-x:auto}
+.adult .cmp-t{width:100%;border-collapse:collapse;font-size:15px;letter-spacing:.04em;min-width:520px}
+.adult .cmp-t th,.adult .cmp-t td{padding:18px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}
+.adult .cmp-t thead th{font-family:"Shippori Mincho",serif;font-weight:500;font-size:18px;color:var(--sal-d);border-bottom:2px solid var(--sal-d)}
+.adult .cmp-t thead th.on{color:var(--onl);border-bottom-color:var(--onl)}
+.adult .cmp-t tbody th{width:22%;font-weight:500;color:var(--mute);font-size:14px}
+.adult .cmp-note{margin:32px 0 0;font-size:14.5px;line-height:1.9}
+.adult .cmp-note a{color:var(--sal-d);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  .adult .ch{padding:72px 0 64px}
+  .adult .ch-lead{font-size:14px}
+  .adult .ch-grid{grid-template-columns:1fr;gap:16px;margin-top:28px}
+  .adult .ch-body{padding:22px 20px 24px}
+  .adult .ch-card h3{font-size:23px;margin-top:12px}
+  .adult .ch-pts li{font-size:13.5px}
+  .adult .ch-fee{font-size:18px}
+  .adult .cmp{padding:64px 0 80px}
+  .adult .cmp-wrap{margin-top:24px}
+  .adult .cmp-t{min-width:0;font-size:13px}
+  .adult .cmp-t th,.adult .cmp-t td{padding:12px 8px}
+  .adult .cmp-t thead th{font-size:15px}
+  .adult .cmp-t tbody th{width:24%;font-size:12px}
+  .adult .cmp-note{font-size:13.5px}
+}
+/* 12/12 教室とオンラインを見分けやすく */
+.adult .ch-card{border-top-width:6px;background:#F8EFEA}
+.adult .ch-card.on{background:var(--onl-l)}
+.adult .ch-ph{position:relative}
+.adult .ch-lab{position:absolute;left:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:2px;padding:12px 20px 12px;background:var(--sal-d);color:#fff;font-size:12px;letter-spacing:.14em;line-height:1.4}
+.adult .ch-lab b{font-family:"Shippori Mincho",serif;font-weight:500;font-size:24px;letter-spacing:.16em}
+.adult .ch-card.on .ch-lab{background:var(--onl)}
+.adult .ch-card.on .ch-lab b{font-family:"Cormorant Garamond",serif;font-size:26px;letter-spacing:.2em}
+.adult .ch-fee{border-top-color:rgba(0,0,0,.1)}
+/* 料金とボタンを2枚でそろえる（2026-12-12） */
+.adult .ch-pts{margin-bottom:22px}
+.adult .ch-fee{margin-top:auto}
+@media (min-width:561px) and (max-width:760px){
+  .adult .ch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .adult .ch-body{padding:18px 14px 20px}
+  .adult .ch-card h3{font-size:19px;letter-spacing:.06em}
+  .adult .ch-lab{padding:8px 12px}.adult .ch-lab b{font-size:19px}
+  .adult .ch-go{font-size:13px;letter-spacing:.04em;min-height:48px}
+}
 </style>
 </head>
 <body>
@@ -603,26 +674,17 @@ html.js-rv .rv.is-in{opacity:1;transform:none}
       <img src="logo.jpg" alt="にじいろ教室 ロゴ">
       <span><b>日本習字 にじいろ教室</b></span>
     </a>
-    <nav class="nav" aria-label="大人の部メニュー">
-      <a href="#lessons">コースと月謝</a>
-      <a href="#flow">お稽古の流れ</a>
-      <a href="#reason">大切にしていること</a>
-      <a href="#events">講座・イベント</a>
-      <a href="#faq">よくある質問</a>
+    <nav class="nav" aria-label="大人のお稽古メニュー">
+      <a href="#choose">学び方を選ぶ</a>
+      <a href="#compare">教室とオンラインの違い</a>
     </nav>
-    <a class="btn btn-p" href="#contact">お問い合わせ</a>
+    <a class="btn btn-p" href="#choose">学び方を選ぶ</a>
     <button class="burger" type="button" aria-label="メニューを開く" aria-expanded="false" id="burger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B2517" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></button>
   </div>
   <nav class="drawer" id="drawer" hidden aria-label="スマートフォン用メニュー">
-    <a href="#lessons">コースと月謝</a>
-    <a href="#flow">お稽古の流れ</a>
-    <a href="#reason">大切にしていること</a>
-    <a href="#teacher">講師紹介</a>
-    <a href="#events">講座・イベント</a>
-    <a href="#faq">よくある質問</a>
-    <a href="#contact">お申し込み</a>
+    <a href="#choose">学び方を選ぶ</a>
+    <a href="#compare">教室とオンラインの違い</a>
     <a href="index.html">教室トップ（幼児・小学・中学部）</a>
-    <a class="btn btn-y" href="#contact" style="margin-top: 20px; border: 0; padding: 0 30px">お問い合わせ</a>
   </nav>
 </header>
 
@@ -630,320 +692,77 @@ html.js-rv .rv.is-in{opacity:1;transform:none}
 <section class="hero" id="top">
   <div class="hero-grid">
     <div>
-      <span class="kicker"><i class="dot"></i>大人のお稽古｜教室でも、オンラインでも</span>
-      <h1 class="h1">上手な字より、<br>自分の<span class="m">好きな字</span>へ。</h1>
-      <p class="hero-p">まずはお手本で、字の基本の形を身につけます。そこから少しずつ、書きやすく、自分らしい好きな字へ。<br>一朝一夕にはいかない道のりだからこそ、その過程を楽しみながらお稽古します。</p>
-      <div class="hero-cta">
-        <a class="btn btn-p" href="#lessons">コースと月謝を見る<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-        <a class="btn btn-o" href="#contact">お問い合わせ</a>
-      </div>
+      <span class="kicker"><i class="dot"></i>日本習字｜教室でも、オンラインでも</span>
+      <h1 class="h1">一生、<br><span class="m">学び続けられる</span><br>お稽古を。</h1>
+      <p class="hero-p">文字を美しく書く技術を磨くこと。<br>筆の動きや文字の成り立ちを深く知ること。<br>そして、筆・ペンを持ち、自分の書と向き合うこと。<br>書くことには、年齢を重ねても新しい発見があります。<br>大人になった今だからこそ、改めて学び、長く続けていく。<br>あなたも、始めてみませんか。</p>
     </div>
     <div class="a-hero-vis">
       <div class="ph a-hero-ph"><img src="img/pen-adult.jpg" alt="万年筆でペン字を書く大人の手元" style="object-position:center"></div>
-      <div class="a-hero-note">大人のお稽古では、<br>お手本を写すのではなく、<br>どう書くかを一緒に考えます。</div>
+      <div class="a-hero-note">お手本を写すだけでなく、<br>どう書くかを一緒に考えます。</div>
     </div>
   </div>
 </section>
 
-<!-- LESSONS：大人の部の3つのお稽古（2026-11-25） -->
-<section class="a-lessons" id="lessons">
-  <div class="a-ls-head rv">
-    <div class="a-ls-headrow">
-      <h2 class="h2">大人の部<br>3つのコース</h2>
-      <ul class="a-ls-names"><li>漢字部</li><li>ペン部</li><li>くらしの書</li></ul>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="a-ls">
-      <article class="a-ls-card rv">
-        <div class="a-ls-ph"><img src="img/brush-wide.jpg" alt="筆で大きな字を書いているところ" loading="lazy" style="object-position:0% 88%"></div>
-        <div class="a-ls-body">
-          <p class="a-ls-tool">毛筆</p>
-          <span class="a-ls-en">Kanji</span><h3>漢字部</h3>
-          <p class="a-ls-catch">筆で、基本から作品まで。</p>
-          <p class="a-ls-txt">楷書・行書・草書など、漢字の五つの書体を基礎から学びます。段位が上がると、掛け軸のような大きな作品（条幅）にも挑戦できます。</p>
-          <ul class="a-ls-tags"><li>段位・師範まで</li></ul>
-          <dl class="a-ls-fee"><div><dt>教室</dt><dd>5,500円/月</dd></div></dl>
-          <details class="a-ls-more">
-            <summary>詳細を見る</summary>
-            <dl class="a-ls-detail">
-              <div><dt>お稽古</dt><dd>年42回（月3〜4回）・1回60分</dd></div>
-              <div><dt>曜日・時間</dt><dd>火曜 14:30〜／18:00〜<br>木曜 18:00〜</dd></div>
-              <div><dt>場所</dt><dd>火曜：多治見市<span style="display:inline-block">脇之島町6-64-17</span><br>木曜：脇之島公民館</dd></div>
-            </dl>
-          </details>
-        </div>
-      </article>
-      <article class="a-ls-card is-online rv">
-        <div class="a-ls-ph"><img src="img/pen-adult.jpg" alt="万年筆でペン字を書く大人の手元" loading="lazy" style="object-position:50% 55%"><span class="a-ls-online">オンラインでも受講できます</span></div>
-        <div class="a-ls-body">
-          <p class="a-ls-tool">ペン・鉛筆</p>
-          <span class="a-ls-en">Pen</span><h3>ペン部</h3>
-          <p class="a-ls-catch">ふだんの字を、美しく。</p>
-          <p class="a-ls-txt">楷書と行書の基本から、手紙文、文学作品の一節まで。はじめは大きめの字から練習するので、久しぶりの方も無理なく始められます。</p>
-          <ul class="a-ls-tags"><li>段位まで</li></ul>
-          <dl class="a-ls-fee"><div><dt>教室</dt><dd>5,500円/月<small class="a-ls-fnote">年42回（月3〜4回）</small></dd></div><div class="on"><dt>オンライン</dt><dd>5,500円/月<small class="a-ls-fnote">清書の添削 月4回</small><span class="a-ls-fgap"></span>4,000円/月<small class="a-ls-fnote">清書の添削 月2回</small></dd></div></dl>
-          <details class="a-ls-more">
-            <summary>詳細を見る</summary>
-            <dl class="a-ls-detail">
-              <div class="sub">教室</div>
-              <div><dt>お稽古</dt><dd>年42回（月3〜4回）・1回60分</dd></div>
-              <div><dt>曜日・時間</dt><dd>火曜 14:30〜／18:00〜<br>木曜 18:00〜</dd></div>
-              <div><dt>場所</dt><dd>火曜：多治見市<span style="display:inline-block">脇之島町6-64-17</span><br>木曜：脇之島公民館</dd></div>
-              <div class="sub on">オンライン</div>
-              <div><dt>添削</dt><dd>月4回 または 月2回。その月の課題の清書を添削します</dd></div>
-              <div><dt>提出</dt><dd>好きな時間に書いて、LINEで写真を送る（LINEをお使いでない方はメールでも可）</dd></div>
-              <div><dt>動画</dt><dd>お手本の書き方動画つき</dd></div>
-              <div><dt>返却</dt><dd>届いてから3日以内に、添削とアドバイスをお返しします</dd></div>
-              <div><dt>お手本・検定</dt><dd>日本習字の通信講座にご自身でお申し込み（費用は日本習字へ直接お支払い）</dd></div>
-            </dl>
-          </details>
-        </div>
-      </article>
-      <article class="a-ls-card rv">
-        <div class="a-ls-ph"><img src="img/adult-noshi.jpg" alt="祝儀袋の表書きを練習する大人" loading="lazy" style="object-position:center 90%"></div>
-        <div class="a-ls-body">
-          <p class="a-ls-tool">毛筆・筆ペン・ペン</p>
-          <span class="a-ls-en">Kurashi no Sho</span><h3>くらしの書</h3>
-          <p class="a-ls-catch">人前で書く字に、自信を。</p>
-          <p class="a-ls-txt">のし袋などの冠婚葬祭の表書き、手紙・はがき・年賀状の書き方と書式を学びます。色紙や短冊の作品づくりも楽しめます。</p>
-          <ul class="a-ls-tags"><li>実力認定試験あり</li></ul>
-          <dl class="a-ls-fee"><div><dt>教室</dt><dd>5,500円/月</dd></div></dl>
-          <details class="a-ls-more">
-            <summary>詳細を見る</summary>
-            <dl class="a-ls-detail">
-              <div><dt>お稽古</dt><dd>年42回（月3〜4回）・1回60分</dd></div>
-              <div><dt>曜日・時間</dt><dd>火曜 14:30〜／18:00〜<br>木曜 18:00〜</dd></div>
-              <div><dt>場所</dt><dd>火曜：多治見市<span style="display:inline-block">脇之島町6-64-17</span><br>木曜：脇之島公民館</dd></div>
-            </dl>
-          </details>
-        </div>
-      </article>
-    </div>
-    <div class="a-ls-trial rv">
-      <!-- お試し添削（1回500円）は Coming Soon に（2026-12-04 ゆめこさんの指示）。元の文：まずは、お試し添削／1回500円／オンライン ペン部の添削を、1回だけ受けられます。 -->
-      <p><span>お試し添削</span><b style="font-family:'Cormorant Garamond',serif;letter-spacing:.12em">Coming Soon</b><small>オンライン ペン部の添削を1回だけ受けられる「お試し添削」を準備しています。</small></p>
-      <a class="btn btn-p" href="#contact">お問い合わせ</a>
-    </div>
-  </div>
-</section>
 
-<!-- HOW TO：お稽古の受け方（教室で／オンラインで 2026-11-26） -->
-<section class="year flow" id="flow">
-  <div class="wrap a-flow">
-    <div class="a-flow-side">
-      <div class="rv">
-        <h2 class="h2">お稽古の<br>流れ</h2>
-        <p class="a-flow-sub">1回のお稽古の進み方と、<br>月に1回の検定までの流れです。</p>
-      </div>
-      <div class="ph a-flow-ph rv"><img src="img/brush-write.jpg" alt="お手本を横に置いて、半紙に毛筆で書いているところ" loading="lazy" style="object-position:50% 50%"></div>
-    </div>
-    <div class="a-flow-main">
-    <div class="a-howto-tabs rv" role="tablist" aria-label="お稽古の流れ">
-      <button type="button" role="tab" id="tab-cls" aria-controls="pn-cls" aria-selected="true">教室で</button>
-      <button type="button" role="tab" id="tab-onl" aria-controls="pn-onl" aria-selected="false">オンラインで<small>（ペン部）</small></button>
-    </div>
-    <div class="a-howto-panel" id="pn-cls" role="tabpanel" aria-labelledby="tab-cls">
-      <p class="lead">教室で書くだけでも、おうちで練習したものを持ってきて添削を受けても、どちらでも大丈夫です。</p>
-      <div class="yrow">
-        <div class="ystep rv"><div class="ymark">1</div><h3>ウォーミング<br>アップ</h3></div>
-        <div class="ystep rv"><div class="ymark">2</div><h3>振り返りと<br>今日の課題</h3><p>前回のお稽古を振り返って、その方に合った課題を出します。筆の持ち方、線を引く練習、はねの練習、お手本の見方など、今のあなたに必要なことから始めます。</p></div>
-        <div class="ystep rv"><div class="ymark">3</div><h3>練習</h3><p>課題を意識しながら、くり返し書きます。</p></div>
-        <div class="ystep rv"><div class="ymark">4</div><h3>清書</h3><p>最後に、その日いちばんの一枚を書いて終わります。</p></div>
-        <div class="ystep rv"><div class="ymark">5</div><h3>月に1回<br>検定へ</h3><p>講師がよく書けた一枚を選んで出品し、級が上がっていきます。</p></div>
-      </div>
-      <p class="a-howto-note"><b>道具について</b>はじめて道具をそろえる方は、お気軽にご相談ください。</p>
-    </div>
-    <div class="a-howto-panel" id="pn-onl" role="tabpanel" aria-labelledby="tab-onl" hidden>
-      <p class="lead">写真のやりとりはLINEで（LINEをお使いでない方はメールでも可）。どこからでも始められます。<br>お手本と検定は日本習字の通信講座で、添削と指導はにじいろ教室が担当します。</p>
-      <div class="yrow">
-        <div class="ystep rv"><div class="ymark">1</div><h3>通信講座に<br>申し込む</h3><p>日本習字の通信講座に、ご自身でお申し込みください。お手本は日本習字から届きます。</p></div>
-        <div class="ystep rv"><div class="ymark">2</div><h3>動画を見て<br>練習</h3><p>お手本の書き方動画を見ながら、好きな時間に練習します。</p></div>
-        <div class="ystep rv"><div class="ymark">3</div><h3>清書を<br>写真で送る</h3><p>その月の課題を清書して、スマホで撮ってLINEで送ります（メールでも可）。</p></div>
-        <div class="ystep rv"><div class="ymark">4</div><h3>添削と<br>アドバイス</h3><p>直すところやアドバイスは、その方のレベルに合わせてお返しします。</p></div>
-        <div class="ystep rv"><div class="ymark">5</div><h3>検定に出して<br>昇級</h3><p>検定の作品は、通信講座を通してご自身で日本習字に送ります。</p></div>
-      </div>
-      <div class="a-howto-note a-tsushin">
-        <p><b>日本習字の通信講座について</b>通信講座は、日本習字の公式サイトからご自身でお申し込みください。</p>
-        <p><a href="https://www.nihon-shuji.or.jp/" target="_blank" rel="noopener">日本習字 公式サイト（別のサイトが開きます）</a></p>
-        <p>通信講座のお申し込み・お手本・検定についてのお問い合わせは日本習字へ、添削と指導についてはにじいろ教室へお願いします。お申し込みの方法が分からないときは、お気軽にご相談ください。</p>
-      </div>
-    </div>
-  </div>
-  </div>
-</section>
-
-<!-- KOKORO：字がととのうと、心もととのう（2026-11-26） -->
-<section class="forwho" id="kokoro">
+<!-- 習い方を選ぶ（2026-12-10 下書き） -->
+<section class="ch" id="choose">
   <div class="wrap">
     <div class="rv">
-      <h2 class="h2">字がととのうと、<br>心もととのう。</h2>
+      <h2 class="h2">あなたに合う、<br>学び方</h2>
+      <p class="ch-lead">教室では、子どもとは別の時間に、静かな中で自分と向き合いながら書くことができます。<br>オンラインでは、ご自宅で書いた作品を写真に撮って送っていただき、一枚ずつ丁寧に添削してお返しします。添削をもとに書き直しながら、学びを深めていけます。</p>
     </div>
-    <div class="ph a-kk-ph rv"><img src="img/adult-window.jpg" alt="窓辺の机で静かに筆を運ぶ大人" loading="lazy" style="object-position:68% 60%"></div>
-    <div class="a-kk">
-      <div class="a-kk-item rv">
-        <span class="a-kk-no">01</span>
-        <h3>比べるのは、<br>昨日の自分</h3>
-        <p>「前より、この線が好きになった」。比べる相手は、ほかの人ではなく、昨日の自分です。</p>
-      </div>
-      <div class="a-kk-item rv">
-        <span class="a-kk-no">02</span>
-        <h3>いざというとき、<br>筆が持てる</h3>
-        <p>のし袋、芳名帳、お礼の一筆。人前で書く場面でも、手が止まらなくなります。</p>
-      </div>
-      <div class="a-kk-item rv">
-        <span class="a-kk-no">03</span>
-        <h3>日本の伝統文化を、<br>暮らしの中に</h3>
-        <p>書道は、2026年12月にユネスコ無形文化遺産に登録されました。特別な日だけでなく、ふだんの暮らしの中で楽しめる文化です。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 教え方の見出し（硯の写真の帯 2026-11-26） -->
-<section class="a-bridge" id="reason">
-  <div class="a-bridge-bg" role="img" aria-label="墨をふくませた筆と硯"></div>
-  <div class="wrap a-bridge-in rv">
-    <h2 class="a-bridge-main">にじいろ教室が<br>大切にしていること</h2>
-    <p class="a-bridge-sub">お手本で基本を学びながら、<br>いろいろな字にふれて、<br>あなたの好きな字を見つけましょう。</p>
-    <a class="a-bridge-cta" href="#contact">お問い合わせはこちら</a>
-  </div>
-</section>
-
-<!-- REASON（見出しは上の硯の帯） -->
-<section class="reason" id="reason-list">
-  <div class="wrap">
-    <div class="rlist">
-      <div class="ritem rv">
-        <div class="rnum" data-n="01">01</div>
-        <div>
-          <h3>「どうしたら書けるか」を<br>一緒に考える</h3>
-          <p style="margin-top: 14px">字の形だけでなく、見る目、姿勢、ペンや筆の持ち方、力の加減まで。全体を見て、どこを意識すればいいかをお伝えします。</p>
+    <div class="ch-grid">
+      <a class="ch-card rv" href="otona-kyoshitsu.html">
+        <div class="ch-ph"><span class="ch-lab"><b>教室</b>多治見で通う</span><img src="img/brush-wide.jpg" alt="筆で大きな字を書いているところ" loading="lazy" style="object-position:0% 88%"></div>
+        <div class="ch-body">
+          <h3>教室に通う</h3>
+          <ul class="ch-crs"><li>漢字部</li><li>ペン部</li><li>くらしの書</li></ul>
+          <ul class="ch-pts">
+            <li>毛筆もペンも、どちらも学べます</li>
+            <li>書いている様子を見て、今必要なアドバイスを受け取ることができます</li>
+            <li>火曜・水曜・木曜（年42回）</li>
+          </ul>
+          <p class="ch-fee">5,500円／月<small>別途 お手本代</small></p>
+          <span class="ch-go">教室のくわしいご案内 →</span>
         </div>
-        <div class="ph rph"><span>PHOTO｜添削した用紙</span></div>
-      </div>
-      <div class="ritem rv">
-        <div class="rnum" data-n="02">02</div>
-        <div>
-          <h3>一人ひとりの<br>「今」に合わせて</h3>
-          <p style="margin-top: 14px">「お手本どおりに書きなさい」と言われて、苦手になった方も多いかもしれません。お手本には、目に見える形だけでなく、どんな順番で、どんな勢いで、どれくらいの力で書かれたのかという「動き」もつまっています。まずは形をまねるところから。そして少しずつ、その動きまで受け取れるように。添削では、あなたの字を見て、次に気づいてほしいところを一つずつお伝えします。</p>
+      </a>
+      <a class="ch-card on rv" href="otona-online.html">
+        <div class="ch-ph"><span class="ch-lab"><b>ONLINE</b>全国どこからでも</span><img src="img/pen-adult.jpg" alt="万年筆でペン字を書く大人の手元" loading="lazy" style="object-position:50% 55%"></div>
+        <div class="ch-body">
+          <h3>オンラインで学ぶ</h3>
+          <ul class="ch-crs"><li>ペン部</li></ul>
+          <ul class="ch-pts">
+            <li>ペン字（ペン部）を学べます</li>
+            <li>届いてから3日以内に、添削をお返しします</li>
+            <li>書く日も時間も、ご自分で決められます</li>
+          </ul>
+          <p class="ch-fee">4,000円〜／月<small>別途 お手本代</small></p>
+          <span class="ch-go">オンラインのくわしいご案内 →</span>
         </div>
-        <div class="ph rph"><img src="img/adult-window.jpg" alt="窓辺の机で字を書く大人" loading="lazy" style="object-position:70% center"></div>
-      </div>
-      <div class="ritem rv">
-        <div class="rnum" data-n="03">03</div>
-        <div>
-          <h3>続けるほど楽しくなる<br>日本習字の昇級</h3>
-          <p style="margin-top: 14px">全国で使われている日本習字のお手本で学び、清書を検定に出して級が上がっていきます。級が上がるたびに、自分の上達が目に見えます。それが、長く続ける楽しみになります。</p>
-        </div>
-        <div class="ph rph"><img src="img/adult-noshi.jpg" alt="お手本を見ながら祝儀袋の表書きを練習する大人" loading="lazy" style="object-position:70% 90%"></div>
-      </div>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- TEACHER -->
-<section class="teacher" id="teacher">
-  <div class="wrap tgrid">
-    <div class="tframe rv"><div class="ph tph"><span>PHOTO｜講師ポートレート</span></div></div>
-    <div class="rv">
-      <span class="en">Teacher</span>
-      <p class="tname">金井 夢子<small>雅号 淑真（しゅくしん）</small></p>
-      <p class="quote">一緒に考えられる講師でいたい。</p>
-      <div class="a-tbio">
-        <p>文字のお稽古は、形を整えるだけでなく、自分の書き方と向き合うことでもあると思っています。</p>
-        <p>書き癖には、その人がこれまで書いてきた習慣が表れることがあります。長く続けてきた習慣は、形をまねるだけでは、なかなか変わらないものです。だからこそ、文字の成り立ちや筆の動き、線のつくり方を、一緒に理解していくことを大切にしています。</p>
-        <p>「なぜ、この形になるのか」<br>「どうすれば、もっと自然に美しく書けるのか」</p>
-        <p>そんな疑問を一つずつ紐解きながら、書くことの面白さや奥深さを伝えていきたいと思っています。</p>
-        <p>年齢を重ねても、新しい発見や成長がある。<br>そんな書の学びを大切にしています。</p>
-      </div>
-      <ul class="creds">
-        <li>日本習字 師範</li>
-        <li>小学校 放課後教室 書写講師</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- EVENTS：単発の講座・イベント（2026-11-26 枠のみ） -->
-<section class="a-ev" id="events">
+<!-- 教室とオンラインの違い -->
+<section class="cmp" id="compare">
   <div class="wrap">
     <div class="rv">
-      <h2 class="h2">単発の<br>講座・イベント</h2>
-      <p class="a-kk-lead">1回から参加できる講座です。月謝のお稽古とは別に、気軽に書く時間としてどうぞ。</p>
+      <h2 class="h2">教室とオンラインの違い</h2>
     </div>
-    <div class="a-ev-grid">
-      <article class="a-ev-card rv">
-        <div class="ph a-ev-ph"><span>PHOTO｜なぞって論語の教材と筆ペン</span></div>
-        <ul class="a-ev-tags"><li>オンライン</li></ul>
-        <h3>なぞって論語</h3>
-        <p class="a-ev-catch">一日一枚、なぞりで心を磨く</p>
-        <p>2500年以上読み継がれてきた論語の言葉を、筆ペンで一日一枚なぞります。オンラインでみんなと同じ時間に書き、言葉の意味をじっくりあじわいます。上手に書くことより、心を込めて書くことを大切にする時間です。</p>
-        <p class="a-ev-note">教材（31日分のなぞり書きシートと筆ペン）は、日本習字のものをご用意ください。購入方法はお申し込みのあとにご案内します。</p>
-        <dl class="a-ev-info"><div><dt>回数・曜日・時間・料金</dt><dd class="a-ev-soon">Coming Soon</dd></div></dl>
-      </article>
-      <article class="a-ev-card rv">
-        <div class="ph a-ev-ph"><img src="img/shakyo.jpg" alt="細筆で写経をしているところ" loading="lazy" style="object-position:50% 15%"></div>
-        <ul class="a-ev-tags"><li>オンライン</li></ul>
-        <h3>写経</h3>
-        <p class="a-ev-soon">Coming Soon</p>
-      </article>
+    <div class="cmp-wrap rv">
+      <table class="cmp-t">
+        <thead><tr><th></th><th>教室に通う</th><th class="on">オンラインで学ぶ（ペン部）</th></tr></thead>
+        <tbody>
+          <tr><th>場所</th><td>多治見の教室</td><td>全国どこからでも</td></tr>
+          <tr><th>習えること</th><td>漢字部・ペン部・くらしの書</td><td>ペン部</td></tr>
+          <tr><th>習い方</th><td>教室に通う（年42回）</td><td>書いて写真で送り、添削を受ける</td></tr>
+          <tr><th>日時</th><td>火曜 14:30〜／18:00〜<br>水曜 18:30〜<br>木曜 18:00〜</td><td>好きな時間に</td></tr>
+          <tr><th>月謝</th><td>5,500円</td><td>5,500円（添削 月4回）<br>4,000円（添削 月2回）</td></tr>
+        </tbody>
+      </table>
     </div>
-    <p class="a-ev-more rv">日程は<a href="https://www.instagram.com/shukusin/" target="_blank" rel="noopener">Instagram</a>でお知らせします。</p>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="faq" id="faq" style="padding-top: 140px">
-  <div class="wrap fgrid">
-    <div class="rv">
-      <span class="en">Q&amp;A</span>
-      <h2 class="h2">入会前の<br>ご質問</h2>
-      <p class="lead" style="font-size: 15px">ここにないことも、お気軽にお問い合わせください。</p>
-    </div>
-    <div class="rv">
-      <details class="fitem" open>
-        <summary class="fq"><span class="q">Q</span><span>まったくの初心者でも大丈夫ですか？</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-        <p class="fa">大丈夫です。お手本はレベルに合わせて進むので、はじめての方も、ブランクがある方も、それぞれのところから始められます。まずはお手本で、基本の形から練習します。</p>
-      </details>
-      <details class="fitem">
-        <summary class="fq"><span class="q">Q</span><span>続けられるか心配です。</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-        <p class="fa">教室でもオンラインでも、毎月の課題と昇級が、続ける張り合いになります。忙しくておうちで練習できない時期は、教室で書くだけでも大丈夫です。オンラインは、好きな時間に書いて送るだけです。前より書けるようになったことに気づくたびに、楽しくなっていきます。</p>
-      </details>
-      <details class="fitem">
-        <summary class="fq"><span class="q">Q</span><span>道具は持っていなくても大丈夫ですか？</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-        <p class="fa">大丈夫です。道具は自由ですが、おすすめのものもあります。迷ったときはご相談ください。</p>
-      </details>
-      <details class="fitem">
-        <summary class="fq"><span class="q">Q</span><span>月謝のほかにかかる費用はありますか？</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-        <p class="fa">入会金、お手本代、消耗品の費用がかかります。</p>
-      </details>
-      <details class="fitem">
-        <summary class="fq"><span class="q">Q</span><span>子どもの教室と一緒ですか？</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-        <p class="fa">高校生・大人の方は、幼児・小学・中学部とは別の時間で受け付けています。落ち着いた雰囲気で書いていただけます。</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="cgrid">
-      <div class="rv">
-        <span class="en">Contact</span>
-        <h2 class="bigcta">まずは、<br>1枚から。</h2>
-        <p class="lead" style="color: rgba(255,255,255,.92)">お稽古のこと、教え方のこと、ご質問だけでもお気軽にどうぞ。</p>
-        <p class="a-event">1回で参加できる講座・イベントは<a href="#events">こちら</a>。</p>
-      </div>
-      <div class="form rv" aria-label="大人の部 お申し込み">
-        <div style="font-weight: 900; font-size: 20px">お問い合わせ</div>
-        <!-- Googleフォームは一時停止中（2026-11-26 18:52 ゆめこさんの指示）。元のリンク：https://docs.google.com/forms/d/e/1FAIpQLSfzH7hMAOr7eg2Fcvfol06SqXWMFbnV0WrN1qG-cavWOx8FJQ/viewform -->
-        <p style="margin: 0; font-weight: 700; line-height: 1.7">お申し込み・ご質問は、メールでお知らせください。<br>お試し添削は、ただいま準備中です（Coming Soon）。</p>
-        <a class="btn btn-p" href="mailto:nijiiro.moji@gmail.com?subject=%E5%A4%A7%E4%BA%BA%E3%81%AE%E9%83%A8%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">メールで問い合わせる</a>
-        <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #7A6352">nijiiro.moji@gmail.com</p>
-      </div>
-    </div>
+    <p class="cmp-note rv">どちらがいいか迷ったら、お気軽にご相談ください。<a href="mailto:nijiiro.moji@gmail.com?subject=%E5%A4%A7%E4%BA%BA%E3%81%AE%E3%81%8A%E7%A8%BD%E5%8F%A4%20%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する</a></p>
   </div>
 </section>
 
@@ -961,9 +780,7 @@ html.js-rv .rv.is-in{opacity:1;transform:none}
         </div>
       </div>
       <nav aria-label="フッターメニュー">
-        <a href="index.html">教室トップ</a><a href="#lessons">コースと月謝</a><a href="#flow">お稽古の流れ</a>
-        <a href="#reason">大切にしていること</a><a href="#teacher">講師紹介</a>
-        <a href="#events">講座・イベント</a><a href="#faq">よくある質問</a><a href="#contact">お申し込み</a>
+        <a href="index.html">教室トップ</a><a href="#choose">学び方を選ぶ</a><a href="#compare">教室とオンラインの違い</a>
       </nav>
     </div>
     <div class="copy">© NIJIIRO CALLIGRAPHY SCHOOL</div>
@@ -977,42 +794,6 @@ b.addEventListener('click',()=>{const o=d.hidden;d.hidden=!o;b.setAttribute('ari
 d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.hidden=true;b.setAttribute('aria-expanded',false);}));
 </script>
 <script>
-/* お稽古カード：パララックスと面の濃さ（書遊を参考） */
-(function(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var cards=[].slice.call(document.querySelectorAll('.a-ls-card'));
-  if(!cards.length) return;
-  cards.forEach(function(c){c.classList.add('pre')});
-  var ticking=false;
-  function update(){
-    var vh=window.innerHeight;
-    cards.forEach(function(c){
-      var r=c.getBoundingClientRect();
-      var p=(r.top+r.height/2-vh/2)/vh; /* -1〜1 中央で0 */
-      if(p>1.2||p<-1.2) return;
-      var img=c.querySelector('.a-ls-ph img'), body=c.querySelector('.a-ls-body');
-      if(img) img.style.transform='translateY('+(p*-4)+'%)';
-      if(body && window.innerWidth>760) body.style.transform='translateY('+(p*40)+'px)';
-      c.classList.toggle('pre', p>0.45);
-    });
-    ticking=false;
-  }
-  window.addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});
-  window.addEventListener('resize',update);
-  update();
-})();
-</script>
-<script>
-/* お稽古の受け方：教室で／オンラインで のタブ */
-(function(){
-  var tabs=[].slice.call(document.querySelectorAll('.a-howto-tabs [role=tab]'));
-  tabs.forEach(function(t){t.addEventListener('click',function(){
-    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
-  })});
-})();
-</script>
-<script>
-/* スクロール連動の動きに対応していない画面（iPhoneなど）用 */
 (function(){
   if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()'))return;
   if(!('IntersectionObserver' in window))return;
