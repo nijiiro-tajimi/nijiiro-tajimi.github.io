@@ -319,3 +319,11 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 /* 「虹になる」写真の切り替え（4秒ごと・ふわっと） */
 .about-ph.slides img{opacity:0;transition:opacity 1.2s ease}
 .about-ph.slides img.on{opacity:1}
+/* 12/12 スマホだけ：画面下の固定ボタン「無料体験はこちら」 */
+.fixcta{display:none}
+@container site (max-width: 760px){
+.fixcta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(250,246,238,.94);box-shadow:0 -8px 20px -12px rgba(59,37,23,.35);transform:translateY(110%);transition:transform .3s ease}
+.fixcta.on{transform:translateY(0)}
+.fixcta .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.fixcta{transition:none}}
