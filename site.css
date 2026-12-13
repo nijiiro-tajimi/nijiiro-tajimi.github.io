@@ -327,3 +327,50 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .fixcta .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.fixcta{transition:none}}
+/* 12/12 無料体験の欄：保護者の声（吹き出し風） */
+.trial-q{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.trial-q li{background:#fff;color:#3B2517;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:700;line-height:1.5}
+.trial-q+.lead{margin-top:20px}
+@container site (max-width: 760px){.trial-q li{font-size:14px;padding:7px 14px}.trial-q+.lead br{display:none}}
+/* 12/12 無料体験の欄：左に文・右に動画、申し込みは下に横長 */
+.contact .cgrid{align-items:center}
+.contact .cgrid>.trial-vid{margin:0;justify-self:center;width:100%;max-width:440px}
+.form-wide{margin-top:64px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:center}
+.form-wide .fw-text{display:flex;flex-direction:column;gap:12px}
+.form-wide .fw-act{display:flex;flex-direction:column;gap:12px}
+.form-wide .btn{margin-top:0}
+@container site (max-width: 760px){
+.form-wide{grid-template-columns:1fr;margin-top:40px}
+}
+/* 12/12 「笑顔が増えていきます」：虹が描かれて、にこにこ顔がぽこっと出る */
+.pfoot-wrap{margin:80px auto 0;max-width:720px;text-align:center}
+.pf-art{position:relative;width:min(380px,80%);margin:0 auto}
+.pf-rainbow{display:block;width:100%;height:auto}
+.pf-rainbow path{stroke-dasharray:1;stroke-dashoffset:1}
+.pfoot-wrap.go .pf-rainbow path{animation:pf-draw 1.1s cubic-bezier(.6,0,.3,1) var(--d) forwards}
+@keyframes pf-draw{to{stroke-dashoffset:0}}
+.pf-smile{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);opacity:0}
+.pf-smile svg{display:block;width:100%;height:100%}
+.pfoot-wrap.go .pf-smile{animation:pf-pop .6s cubic-bezier(.3,1.6,.5,1) var(--d) forwards,pf-bob 3.2s ease-in-out calc(var(--d) + .6s) infinite}
+@keyframes pf-pop{to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes pf-bob{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-62%) scale(1.04) rotate(-6deg)}}
+.pfoot-wrap .pfoot{margin-top:8px;line-height:1.9}
+.egao{display:inline-block;font-size:1.3em;margin-top:4px}
+.egao .em{position:relative;display:inline-block;color:#D9266E;z-index:0}
+.egao .em::after{content:"";position:absolute;left:-4px;right:-4px;bottom:8px;height:.38em;background:#FFC814;border-radius:4px;z-index:-1;transform:scaleX(0);transform-origin:left}
+.pfoot-wrap.go .egao .em::after{animation:mark .8s 1.8s cubic-bezier(.7,0,.2,1) forwards}
+.egao .hop{display:inline-block}
+.pfoot-wrap.go .egao .hop{animation:kaketa 4s ease-in-out 2.3s infinite}
+.pfoot-wrap.go .egao .hop:nth-child(2){animation-delay:2.42s}
+@container site (max-width: 600px){.pfoot-wrap{margin-top:36px}.pf-art{width:78%}}
+@media (prefers-reduced-motion:reduce){
+.pf-rainbow path{stroke-dashoffset:0}
+.pf-smile{transform:translate(-50%,-50%);opacity:1}
+.pfoot-wrap.go .pf-rainbow path,.pfoot-wrap.go .pf-smile,.pfoot-wrap.go .egao .hop{animation:none}
+.egao .em::after{transform:none}.pfoot-wrap.go .egao .em::after{animation:none}
+}
+/* 12/13 高校生・大人の部：高校生と大学生以上で月謝を分けて表示 */
+.price2{display:flex;align-items:baseline;gap:14px;margin-top:8px}
+.price2 .p2-who{min-width:5.5em;font-size:14px;font-weight:700}
+.price2 .price{font-size:36px}
+@container site (max-width: 760px){.price2 .price{font-size:30px}}

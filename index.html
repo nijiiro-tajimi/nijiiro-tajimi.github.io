@@ -34,7 +34,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Outfit:wght@500;600;700&amp;family=Yuji+Syuku&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261212f">
+<link rel="stylesheet" href="site.css?v=20261213a">
 <link rel="stylesheet" href="calendar.css?v=20261201">
 <style>
 /* メニュー：子どもと大人を分ける（2026-12-10） */
@@ -178,7 +178,12 @@
         <p>前の字とくらべたり、級が上がったり。「うまくなった！」と気づく場面が、お稽古の中にたくさんあります。</p>
       </li>
     </ol>
-    <p class="pfoot rv">一歩ずつ、<wbr><b>「学ぶ姿勢」</b>が<wbr>育っていきます。</p>
+    <div class="pfoot-wrap" id="pfoot">
+      <div class="pf-art" aria-hidden="true">
+        <svg class="pf-rainbow" viewBox="0 0 400 210" fill="none" stroke-width="12" stroke-linecap="round"><path d="M20 200 A180 180 0 0 1 380 200" stroke="#E23C80" pathLength="1" style="--d:0.0s"></path><path d="M36 200 A164 164 0 0 1 364 200" stroke="#F5872B" pathLength="1" style="--d:0.12s"></path><path d="M52 200 A148 148 0 0 1 348 200" stroke="#FFC814" pathLength="1" style="--d:0.24s"></path><path d="M68 200 A132 132 0 0 1 332 200" stroke="#19B5B0" pathLength="1" style="--d:0.36s"></path><path d="M84 200 A116 116 0 0 1 316 200" stroke="#3D86D6" pathLength="1" style="--d:0.48s"></path></svg>
+      </div>
+      <p class="pfoot">一歩ずつ、<wbr><b>「学ぶ姿勢」</b>が<wbr>育っていくと、<br><span class="egao"><span class="em"><span class="hop">笑</span><span class="hop">顔</span></span>が<wbr>増えていきます。</span></p>
+    </div>
   </div>
 </section>
 
@@ -269,7 +274,7 @@
           <dt>定員</dt><dd>1クラス最大8名</dd>
         </dl>
         <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-top: 28px; flex-wrap: wrap">
-          <div><div style="font-size: 13px; font-weight: 700; color: #7A6352">月謝</div><div class="price">4,000<small>円／月</small></div><div style="font-size: 12px; font-weight: 500; color: #7A6352; margin-top: 4px">別途 お手本代が必要です</div></div>
+          <div><div style="font-size: 13px; font-weight: 700; color: #7A6352">月謝</div><div class="price">4,000<small>円／月</small></div><div style="font-size: 12px; font-weight: 500; color: #7A6352; margin-top: 4px">別途 入会金・教材費・お手本代が必要です</div></div>
           <a class="btn btn-p" href="#contact">無料体験を申し込む<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
         </div>
       </div>
@@ -282,7 +287,10 @@
         <h3>高校生・大人の部</h3>
         <p>きれいな字を書きたい、筆の時間を楽しみたい、暮らしの中で役立てたい。目的に合わせて選べます。</p>
         <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-top: 28px; flex-wrap: wrap">
-          <div><div style="font-size: 13px; font-weight: 700; color: #7A6352">月謝（教室の場合）</div><div class="price">5,500<small>円／月</small></div><div style="font-size: 12px; font-weight: 500; color: #7A6352; margin-top: 4px">別途 お手本代が必要です</div></div>
+          <div><div style="font-size: 13px; font-weight: 700; color: #7A6352">月謝（教室の場合）</div>
+            <div class="price2"><span class="p2-who">高校生</span><span class="price">4,000<small>円／月</small></span></div>
+            <div class="price2"><span class="p2-who">大学生以上</span><span class="price">5,500<small>円／月</small></span></div>
+            <div style="font-size: 12px; font-weight: 500; color: #7A6352; margin-top: 6px">別途 お手本代が必要です</div></div>
         </div>
       </div>
     </article>
@@ -429,16 +437,25 @@
       <div class="rv">
         <span class="en">Contact</span>
         <h2 class="bigcta">まずは、<br>体験から。</h2>
-        <p class="lead" style="color: rgba(255,255,255,.92)">お子さまに、いつものお稽古を体験してもらえます。筆を持って書く楽しさを、感じてみてください。</p>
-        <figure class="trial-vid">
+        <ul class="trial-q">
+          <li>「うちの子に合うかな？」</li>
+          <li>「先生はどんな人かな？」</li>
+          <li>「お教室の雰囲気を見てみたい」</li>
+        </ul>
+        <p class="lead" style="color: rgba(255,255,255,.92)">そんな方は、ぜひ一度、無料体験にお越しください。<br>実際のお稽古の雰囲気を感じながら、筆や鉛筆で書く楽しさを体験していただけます。<br>無理な勧誘はありませんので、初めての習い事でも安心してお越しください。<br>お子さまの新しい一歩を、にじいろ教室で応援します。</p>
+      </div>
+        <figure class="trial-vid rv">
           <video src="video/shisei.mp4" poster="video/shisei-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="体験レッスンで姿勢をなおしてもらい、背すじがのびる様子"></video>
           <figcaption><b>体験レッスンの様子</b>背すじがのびると、字もぐんとかっこよくなります。</figcaption>
         </figure>
-      </div>
-      <div class="form rv" aria-label="無料体験レッスンのお申し込み">
+    </div>
+    <div class="form form-wide rv" aria-label="無料体験レッスンのお申し込み">
+      <div class="fw-text">
         <div style="font-weight: 900; font-size: 20px">無料体験レッスンのお申し込み</div>
         <p style="margin: 0; font-weight: 700; line-height: 1.7">体験レッスンは無料です。<br>体験できる時間は、火曜17時・水曜18時30分・木曜17時です。フォームでご希望の曜日を選んでお申し込みください。</p>
-        <a class="btn btn-p" href="https://docs.google.com/forms/d/1VCQdlD4kVTNE2WlCOhVrCdmFxzFXXRWHRSIX7-US5Ac/viewform" target="_blank" rel="noopener" style="align-self: flex-start">フォームで申し込む<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+      <div class="fw-act">
+        <a class="btn btn-p" href="https://docs.google.com/forms/d/1VCQdlD4kVTNE2WlCOhVrCdmFxzFXXRWHRSIX7-US5Ac/viewform" target="_blank" rel="noopener">フォームで申し込む<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
         <p style="margin: 0; font-size: 14px; line-height: 1.7">ご質問はメールでもどうぞ：<a href="mailto:nijiiro.moji@gmail.com" style="color: inherit; font-weight: 700">nijiiro.moji@gmail.com</a></p>
       </div>
     </div>
@@ -499,6 +516,8 @@ document.querySelectorAll('.about-ph.slides').forEach(box=>{
 {const f=document.getElementById('fixcta'),a=f.querySelector('a'),seen=new Set();
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));const on=seen.size===0;f.classList.toggle('on',on);f.setAttribute('aria-hidden',!on);a.tabIndex=on?0:-1;});
 ['top','contact'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el);});const ft=document.querySelector('.ft');if(ft)io.observe(ft);}
+// 「笑顔が増えていきます」：見えたら虹を描いて、にこにこ顔を出す
+{const w=document.getElementById('pfoot');if(w){const o=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){w.classList.add('go');o.disconnect();}})},{threshold:.45});o.observe(w);}}
 </script>
 </body>
 </html>
