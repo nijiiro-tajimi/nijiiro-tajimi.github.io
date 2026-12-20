@@ -34,7 +34,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Outfit:wght@500;600;700&amp;family=Yuji+Syuku&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261221d">
+<link rel="stylesheet" href="site.css?v=20261221e">
 <link rel="stylesheet" href="calendar.css?v=20261201">
 <style>
 /* メニュー：子どもと大人を分ける（2026-12-10） */
@@ -89,17 +89,6 @@
   
 </header>
 
-<!-- お知らせ（新しいものを一番上に足す。表示は3件まで、4件目からは枠の中をスクロールすると見える。古すぎるものは <li>…</li> ごと消してOK） -->
-<aside class="news" aria-label="お知らせ">
-  <div class="news-in">
-    <span class="news-tag">お知らせ</span>
-    <ul class="news-list" id="newsList" tabindex="0">
-      <li><time datetime="2026-12-20">12/20</time><span>1/2（土）15:40〜『さんまのまんま 大新年会SP』（カンテレ・フジテレビ系）で、まんまちゃんが<b class="news-hl">日本習字</b>を体験します！</span></li>
-      <li><time datetime="2026-12-20">12/20</time><span>無料体験レッスン、受付中です。<a href="#contact">申し込みはこちら</a></span></li>
-    </ul>
-  </div>
-</aside>
-
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero-grid">
@@ -126,6 +115,17 @@
   </div>
   <div class="scroll-cue">SCROLL<i></i></div>
 </section>
+
+<!-- お知らせ（新しいものを一番上に足す。表示は最新の1件だけ、2件目からは枠の中をスクロールすると見える。古すぎるものは <li>…</li> ごと消してOK） -->
+<aside class="news" aria-label="お知らせ">
+  <div class="news-in">
+    <span class="news-tag">お知らせ</span>
+    <ul class="news-list" id="newsList" tabindex="0">
+      <li><time datetime="2026-12-20">12/20</time><span>1/2（土）15:40〜『さんまのまんま 大新年会SP』（カンテレ・フジテレビ系）で、まんまちゃんが<b class="news-hl">日本習字</b>を体験します！</span></li>
+      <li><time datetime="2026-12-20">12/20</time><span>無料体験レッスン、受付中です。<a href="#contact">申し込みはこちら</a></span></li>
+    </ul>
+  </div>
+</aside>
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-in">
@@ -568,10 +568,10 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e
 {const w=document.getElementById('pfoot');if(w){const o=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){w.classList.add('go');o.disconnect();}})},{threshold:.45});o.observe(w);}}
 </script>
 <script>
-/* お知らせ：3件分の高さだけ見せて、古いものは枠内スクロール */
+/* お知らせ：最新1件分の高さだけ見せて、古いものは枠内スクロール */
 (function(){var l=document.getElementById('newsList');if(!l)return;
-function fit(){var li=l.children;if(li.length<=3){l.style.maxHeight='';l.classList.remove('news-more');l.parentNode.classList.remove('has-more');return;}
-l.style.maxHeight=(li[2].offsetTop+li[2].offsetHeight)+'px';l.classList.add('news-more');l.parentNode.classList.add('has-more');end();}
+function fit(){var li=l.children;if(li.length<=1){l.style.maxHeight='';l.classList.remove('news-more');l.parentNode.classList.remove('has-more');return;}
+l.style.maxHeight=(li[0].offsetTop+li[0].offsetHeight)+'px';l.classList.add('news-more');l.parentNode.classList.add('has-more');end();}
 function end(){l.classList.toggle('news-end',l.scrollTop+l.clientHeight>=l.scrollHeight-2);}
 l.addEventListener('scroll',end);
 fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);})();

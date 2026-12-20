@@ -399,3 +399,6 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .news-hl{color:#C21F62}
 .news-list{overflow-y:auto;position:relative;scrollbar-width:thin;scrollbar-color:#C9BBA5 transparent;padding-right:4px}.news-list.news-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 10px),rgba(0,0,0,.35));mask-image:linear-gradient(#000 calc(100% - 10px),rgba(0,0,0,.35))}.news-list.news-end{-webkit-mask-image:none;mask-image:none}
 .news-list{flex:1}.news-in.has-more{position:relative;padding-bottom:22px}.news-in.has-more::after{content:"▼ 過去のお知らせはスクロール";position:absolute;right:16px;bottom:4px;font-size:11px;font-weight:700;color:#9A8572;letter-spacing:.06em}
+/* 12/21 お知らせ欄をメインビジュアルの下へ */
+.news{padding:0 32px 36px;margin-top:-8px;position:relative;z-index:2}
+@container site (max-width: 760px){.news{padding:0 14px 28px;margin-top:-56px}}
