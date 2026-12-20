@@ -396,3 +396,4 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .news-list time{flex:none;font-family:"Outfit",sans-serif;font-weight:600;color:#7A6352;letter-spacing:.06em}
 .news-list a{margin-left:6px;white-space:nowrap}
 @container site (max-width: 760px){.news{padding:10px 14px 0}.news-in{padding:8px 12px;gap:10px;font-size:13px;border-radius:14px}.news-list li{gap:8px}.news-tag{font-size:11px;padding:2px 9px}}
+.news-hl{color:#C21F62}
