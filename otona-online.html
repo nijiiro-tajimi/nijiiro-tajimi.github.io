@@ -10,6 +10,25 @@
   gtag('js', new Date());
   gtag('config', 'G-HZG4C195XN');
 </script>
+<!-- 申し込みボタンのクリック計測（アナリティクス） -->
+<script>
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var text = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    var page = location.pathname;
+    if (href.indexOf('docs.google.com/forms') !== -1) {
+      gtag('event', 'generate_lead', { method: 'form', link_text: text, page_path: page });
+    } else if (href.indexOf('mailto:') === 0) {
+      gtag('event', 'generate_lead', { method: 'mail', link_text: text, page_path: page });
+    } else if (href === '#contact') {
+      gtag('event', 'cta_click', { link_text: text, page_path: page });
+    } else if (href.indexOf('instagram.com') !== -1) {
+      gtag('event', 'sns_click', { method: 'instagram', page_path: page });
+    }
+  });
+</script>
 <!-- Microsoft Clarity -->
 <script>
   (function(c,l,a,r,i,t,y){
