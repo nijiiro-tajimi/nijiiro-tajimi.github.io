@@ -386,3 +386,13 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .vbody span:nth-child(3){width:60%}
 .vwho{margin:6px 0 0;font-size:13px;font-weight:700;color:#7A6352;text-align:right}
 @media (max-width:900px){.vlist{grid-template-columns:1fr;gap:16px;margin-top:32px}.voice{padding:0 0 96px}}
+
+/* 12/21 お知らせ欄（ヘッダーのすぐ下） */
+.news{padding:14px 32px 0}
+.news-in{max-width:1256px;margin:0 auto;display:flex;align-items:flex-start;gap:14px;background:#fff;border:2px solid #3B2517;border-radius:18px;padding:9px 18px;font-size:14px;line-height:1.7}
+.news-tag{flex:none;background:#19B5B0;color:#fff;font-weight:700;font-size:12px;letter-spacing:.1em;padding:3px 12px;border-radius:999px;margin-top:1px}
+.news-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;min-width:0}
+.news-list li{display:flex;gap:12px;font-weight:700;text-align:left}
+.news-list time{flex:none;font-family:"Outfit",sans-serif;font-weight:600;color:#7A6352;letter-spacing:.06em}
+.news-list a{margin-left:6px;white-space:nowrap}
+@container site (max-width: 760px){.news{padding:10px 14px 0}.news-in{padding:8px 12px;gap:10px;font-size:13px;border-radius:14px}.news-list li{gap:8px}.news-tag{font-size:11px;padding:2px 9px}}
