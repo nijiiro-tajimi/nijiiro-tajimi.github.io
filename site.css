@@ -374,18 +374,20 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .price2 .p2-who{min-width:5.5em;font-size:14px;font-weight:700}
 .price2 .price{font-size:36px}
 @container site (max-width: 760px){.price2 .price{font-size:30px}}
-/* 12/21 保護者さまの声（中身は空欄の枠） */
+/* 12/21 保護者さまの声（声が入ったカードと、vblank＝空欄の枠） */
 .voice{padding:0 0 140px}
 .vlist{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .vcard{background:#fff;border-radius:28px;border-top:8px solid var(--c);padding:22px 26px 26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 22px 40px -30px rgba(59,37,23,.55)}
 .vmark{font-family:"Outfit",sans-serif;font-weight:700;font-size:64px;line-height:.8;height:36px;color:var(--c)}
-.vhead{margin:0;height:24px;width:70%;border-radius:6px;background:#F1EADC}
-.vbody{display:flex;flex-direction:column;gap:22px;padding:4px 0}
+.vhead{margin:0;font-size:18px;font-weight:700;line-height:1.6;letter-spacing:0}
+.vhead.vblank{height:24px;width:70%;border-radius:6px;background:#F1EADC}
+.vbody{margin:0;font-size:15px;line-height:1.9}
+.vbody.vblank{display:flex;flex-direction:column;gap:22px;padding:4px 0}
 .vbody span{display:block;height:0;border-bottom:2px dashed #E4D9C6}
 .vbody span:nth-child(1){margin-top:14px}
 .vbody span:nth-child(3){width:60%}
-.vwho{margin:6px 0 0;font-size:13px;font-weight:700;color:#7A6352;text-align:right}
-@media (max-width:900px){.vlist{grid-template-columns:1fr;gap:16px;margin-top:32px}.voice{padding:0 0 96px}}
+.vwho{margin:auto 0 0;padding-top:6px;font-size:13px;font-weight:700;color:#7A6352;text-align:right}
+@media (max-width:900px){.vlist{grid-template-columns:1fr;gap:16px;margin-top:32px}.voice{padding:0 0 96px}.vhead{font-size:16px}}
 
 /* 12/21 お知らせ欄（ヘッダーのすぐ下） */
 .news{padding:14px 32px 0}
