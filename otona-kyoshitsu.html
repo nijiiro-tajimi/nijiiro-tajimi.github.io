@@ -707,7 +707,7 @@ html.js-rv .rv.is-in{opacity:1;transform:none}
 .kyo .k-info th,.kyo .k-info td{border-bottom:1px solid var(--line);padding:20px 18px;text-align:left;vertical-align:top;font-size:15px;line-height:1.9}
 .kyo .k-info th{width:9em;font-family:"Shippori Mincho",serif;font-weight:500;color:var(--sal-d);white-space:nowrap}
 .kyo .k-info small{display:block;color:var(--mute);font-size:13px}
-.kyo #info{background:var(--gray);padding:140px 0}
+.kyo #info{background:var(--gray);padding:140px 0}.kyo #flow{padding-bottom:0}.kyo .k-info a{color:inherit;text-underline-offset:4px}
 .kyo .k-trial{margin-top:48px;background:#fff;border:1px solid var(--line);padding:36px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .kyo .k-trial h3{margin:0;font-family:"Shippori Mincho",serif;font-weight:500;font-size:22px;letter-spacing:.1em}
 .kyo .k-trial p{margin:6px 0 0;font-size:14.5px;color:var(--mute)}
@@ -732,7 +732,6 @@ html.js-rv .rv.is-in{opacity:1;transform:none}
       <a href="#good">教室で習う良さ</a>
       <a href="#lessons">コース</a>
       <a href="#flow">お稽古の流れ</a>
-      <a href="#rank">級から段へ</a>
       <a href="#info">日時・場所・月謝</a>
       <a href="#faq">よくある質問</a>
       <a href="otona-online.html">オンラインで学ぶ</a>
@@ -745,7 +744,6 @@ html.js-rv .rv.is-in{opacity:1;transform:none}
     <a href="#good">教室で習う良さ</a>
     <a href="#lessons">コース</a>
     <a href="#flow">お稽古の流れ</a>
-    <a href="#rank">級から段へ</a>
     <a href="#info">日時・場所・月謝</a>
     <a href="#teacher">講師紹介</a>
     <a href="#faq">よくある質問</a>
@@ -763,7 +761,7 @@ html.js-rv .rv.is-in{opacity:1;transform:none}
       <p class="hero-p">子どもとは別の時間に、静かな教室で。<br>日本習字のお手本で基本から学び、その場で直して、また書く。<br>検定で、級から段へ。一歩ずつ上がっていくお稽古です。</p>
       <div class="hero-cta">
         <a class="btn btn-p" href="#contact">無料体験を申し込む<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-        <a class="btn btn-o" href="#info">日時・月謝を見る</a>
+        <a class="btn btn-o" href="#info">月謝を見る</a>
       </div>
     </div>
     <div class="a-hero-vis">
@@ -876,25 +874,6 @@ html.js-rv .rv.is-in{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- 級から段へ -->
-<section class="o-get o-rank" id="rank">
-  <div class="wrap">
-    <div class="rv">
-      <h2 class="h2">級から段へ、<br>一歩ずつ。</h2>
-      <p class="a-kk-lead">日本習字では、毎月の課題を出すと、上達に応じて級や段が認定されます。<br>日本習字の師範の資格も目指せます（教室を開くこともできます）。上達が目に見えるので、続ける張り合いになります。</p>
-    </div>
-    <div class="o-rk rv" aria-label="漢字部の段級位">
-      <p class="o-rk-cap">漢字部の段級位は、8級から八段まで</p>
-      <div class="o-rk-row"><ol class="o-rk-k"><li>8級</li><li>7級</li><li>6級</li><li>5級</li><li>4級</li><li>3級</li><li>2級</li><li>1級</li></ol><ol class="o-rk-d" style="flex:13"><li>準初段</li><li>初段</li><li>準二段</li><li>二段</li><li>準三段</li><li>三段</li><li>準四段</li><li>四段</li><li>準五段</li><li>五段</li><li>六段</li><li>七段</li><li class="top">八段</li></ol></div>
-      <p class="o-rk-note">※ 六段・七段・八段は、別に昇段試験（年1回）があります。</p>
-    </div>
-    <div class="o-rk rv" aria-label="ペン部の段級位">
-      <p class="o-rk-cap">ペン部の段級位は、8級から五段まで</p>
-      <div class="o-rk-row"><ol class="o-rk-k"><li>8級</li><li>7級</li><li>6級</li><li>5級</li><li>4級</li><li>3級</li><li>2級</li><li>1級</li></ol><ol class="o-rk-d"><li>準初段</li><li>初段</li><li>準二段</li><li>二段</li><li>準三段</li><li>三段</li><li>準四段</li><li>四段</li><li>準五段</li><li class="top">五段</li></ol></div>
-    </div>
-  </div>
-</section>
-
 <!-- 日時・場所・月謝 -->
 <section id="info">
   <div class="wrap">
@@ -903,8 +882,7 @@ html.js-rv .rv.is-in{opacity:1;transform:none}
     </div>
     <table class="k-info rv">
       <tr><th>お稽古</th><td>年42回（月3〜4回）・1回60分</td></tr>
-      <tr><th>曜日・時間</th><td>火曜 14:30〜／18:00〜<br>木曜 18:00〜</td></tr>
-      <tr><th>場所</th><td>多治見市脇之島町<small>くわしい場所は、曜日によってご案内します。</small></td></tr>
+      <tr><th>日時・場所</th><td><a href="#contact">お問い合わせください</a><small>時期によって変わるため、その時のご案内をお伝えします。</small></td></tr>
       <tr><th>月謝</th><td>5,500円／月（漢字部・ペン部・くらしの書）<small>別に、入会金・お手本代・消耗品の費用がかかります。</small></td></tr>
     </table>
     <div class="k-trial rv">
